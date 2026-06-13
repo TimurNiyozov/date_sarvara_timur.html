@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarvara, will you go on a date with me?</title>
+  
+  <!-- Open Graph Meta Tags for Better Sharing -->
+  <meta property="og:title" content="Sarvara, will you go on a date with me?" />
+  <meta property="og:description" content="A special date proposal from Timur. Click to respond! 💌" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/TimurNiyozov/date_sarvara_timur.html/main/preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sarvara, will you go on a date with me?" />
+  <meta name="twitter:description" content="A special date proposal from Timur. Click to respond! 💌" />
+  
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #ffe1ec, #ff7aa8 45%, #4b164c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      color: white;
+      text-align: center;
+      padding: 22px 0;
+    }
+    .card {
+      width: min(92%, 560px);
+      padding: 30px 22px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.28);
+      position: relative;
+      z-index: 2;
+    }
+    .emoji { font-size: 58px; margin-bottom: 8px; animation: bounce 1.5s infinite; }
+    h1 { font-size: clamp(30px, 7vw, 52px); margin: 8px 0; line-height: 1.05; }
+    p { font-size: 18px; opacity: .95; margin: 12px 0 22px; }
+    .buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; min-height: 62px; }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 25px;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .25s;
+    }
+    #yes, #confirm {
+      background: #ffffff;
+      color: #d4145a;
+      box-shadow: 0 10px 25px rgba(0,0,0,.2);
+    }
+    #yes:hover, #confirm:hover { transform: scale(1.06) rotate(-1deg); }
+    #no {
+      background: #2c0e34;
+      color: white;
+      position: relative;
+    }
+    #planner {
+      display: none;
+      margin-top: 22px;
+      text-align: left;
+      background: rgba(255,255,255,.18);
+      padding: 18px;
+      border-radius: 24px;
+    }
+    label {
+      display: block;
+      font-weight: 800;
+      margin: 14px 0 8px;
+    }
+    input, select {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 15px;
+      font-size: 17px;
+      outline: none;
+      background: rgba(255,255,255,.92);
+      color: #3b0f3d;
+    }
+    .meal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .meal {
+      border: 2px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.16);
+      color: white;
+      border-radius: 18px;
+      padding: 13px 10px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .meal.selected {
+      background: white;
+      color: #d4145a;
+      border-color: white;
+      transform: scale(1.03);
+    }
+    #confirm { width: 100%; margin-top: 18px; }
+    #message {
+      display: none;
+      margin-top: 22px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.45;
+      background: rgba(255,255,255,.24);
+      padding: 18px;
+      border-radius: 20px;
+      white-space: pre-line;
+    }
+    .heart {
+      position: fixed;
+      color: rgba(255,255,255,.75);
+      font-size: 24px;
+      animation: float 6s linear infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+    
+    /* Share Section Styles */
+    #shareSection {
+      display: none;
+      margin-top: 22px;
+      text-align: center;
+      background: rgba(255,255,255,.18);
+      padding: 18px;
+      border-radius: 24px;
+    }
+    .share-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .share-btn {
+      background: rgba(255,255,255,.92);
+      color: #d4145a;
+      padding: 12px 18px;
+      border-radius: 18px;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+      transition: .2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .share-btn:hover { transform: scale(1.08); }
+    .copy-link-btn {
+      background: #ffffff;
+      color: #d4145a;
+      padding: 12px 18px;
+      border-radius: 18px;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+      transition: .2s;
+    }
+    .copy-link-btn:hover { transform: scale(1.08); }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes float {
+      from { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+      to { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+    }
+    @media (max-width: 480px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .card { padding: 26px 16px; }
+      .share-buttons { flex-direction: column; }
+      .share-btn, .copy-link-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="emoji">😳💌</div>
+    <h1>Sarvara...</h1>
+    <p>Timur has a very serious question:</p>
+    <h1>Will you go on a date with me?</h1>
+
+    <div class="buttons" id="mainButtons">
+      <button id="yes">YES 😍</button>
+      <button id="no">NO 🙈</button>
+    </div>
+
+    <div id="planner">
+      <label for="date">Pick the date you are free 📅</label>
+      <input id="date" type="date" />
+
+      <label for="time">Pick the time ⏰</label>
+      <input id="time" type="time" />
+
+      <label>Pick the meal vibe 🍽️</label>
+      <div class="meal-grid">
+        <button class="meal" data-meal="Pizza & jokes 🍕😂">Pizza & jokes 🍕😂</button>
+        <button class="meal" data-meal="Fancy dinner ✨🍝">Fancy dinner ✨🍝</button>
+        <button class="meal" data-meal="Coffee and dessert ☕🍰">Coffee and dessert ☕🍰</button>
+        <button class="meal" data-meal="Burger adventure 🍔😎">Burger adventure 🍔😎</button>
+        <button class="meal" data-meal="Sushi mood 🍣🤌">Sushi mood 🍣🤌</button>
+        <button class="meal" data-meal="Surprise me, Timur ����😉">Surprise me, Timur 🎁😉</button>
+      </div>
+
+      <button id="confirm">Send Timur the good news 💘</button>
+    </div>
+
+    <div id="message"></div>
+    
+    <div id="shareSection">
+      <p style="margin-top: 0; margin-bottom: 12px; font-size: 16px;">Share your response! 💕</p>
+      <button class="copy-link-btn" id="copyLink">📋 Copy Link</button>
+      <div class="share-buttons">
+        <a class="share-btn" id="shareWhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="share-btn" id="shareTwitter" target="_blank" rel="noopener">Twitter</a>
+        <a class="share-btn" id="shareFacebook" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const mainButtons = document.getElementById('mainButtons');
+    const planner = document.getElementById('planner');
+    const message = document.getElementById('message');
+    const dateInput = document.getElementById('date');
+    const timeInput = document.getElementById('time');
+    const confirmBtn = document.getElementById('confirm');
+    const meals = document.querySelectorAll('.meal');
+    const shareSection = document.getElementById('shareSection');
+    let chosenMeal = '';
+
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+
+    function moveNoButton() {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.textContent = ['No 😅', 'Are you sure?', 'Try YES 😁', 'I am running!', 'Catch me first!'][Math.floor(Math.random() * 5)];
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      mainButtons.style.display = 'none';
+      planner.style.display = 'block';
+      message.style.display = 'block';
+      message.textContent = 'Correct answer! Now choose when you are free, Sarvara 😄';
+      for (let i = 0; i < 12; i++) createHeart();
+    });
+
+    meals.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        meals.forEach(m => m.classList.remove('selected'));
+        btn.classList.add('selected');
+        chosenMeal = btn.dataset.meal;
+      });
+    });
+
+    confirmBtn.addEventListener('click', () => {
+      if (!dateInput.value || !timeInput.value || !chosenMeal) {
+        message.textContent = 'Sarvara, Timur needs 3 important things: date, time, and food mood 😁';
+        return;
+      }
+      const prettyDate = new Date(dateInput.value + 'T00:00:00').toLocaleDateString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+      message.textContent = `DATE PLAN CONFIRMED ✅\n\nSarvara is free on ${prettyDate} at ${timeInput.value}.\nMeal vibe: ${chosenMeal}\n\nTimur, prepare yourself. This is not a drill 😎❤️`;
+      planner.style.display = 'none';
+      shareSection.style.display = 'block';
+      for (let i = 0; i < 28; i++) createHeart();
+      setupShareButtons(prettyDate);
+    });
+
+    function setupShareButtons(dateStr) {
+      const pageUrl = window.location.href;
+      const responseText = `Sarvara confirmed! 📅 ${dateStr} at ${timeInput.value} - Meal: ${chosenMeal}`;
+      
+      // WhatsApp Share
+      document.getElementById('shareWhatsApp').href = 
+        `https://api.whatsapp.com/send?text=${encodeURIComponent(responseText + ' ' + pageUrl)}`;
+      
+      // Twitter Share
+      document.getElementById('shareTwitter').href = 
+        `https://twitter.com/intent/tweet?text=${encodeURIComponent(responseText)}&url=${encodeURIComponent(pageUrl)}`;
+      
+      // Facebook Share
+      document.getElementById('shareFacebook').href = 
+        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`;
+      
+      // Copy Link
+      document.getElementById('copyLink').addEventListener('click', () => {
+        navigator.clipboard.writeText(pageUrl).then(() => {
+          const btn = document.getElementById('copyLink');
+          const originalText = btn.textContent;
+          btn.textContent = '✅ Copied!';
+          setTimeout(() => { btn.textContent = originalText; }, 2000);
+        });
+      });
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['❤️','💖','💕','💘'][Math.floor(Math.random()*4)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 4) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 900);
+  </script>
+</body>
+</html>
